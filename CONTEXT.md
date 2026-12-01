@@ -31,3 +31,12 @@ Domain glossary for the es_adlershof data pipeline.
   Includes **Zusätzliche Kosten**.
 - **Zusätzliche Kosten** — additional investment cost per unit of thermal
   capacity (€/kWth), listed separately in the Technikkatalog.
+- **Cluster** — building type of use (e.g. `Büro`, `Mehrfamilienhaus (ab 2002)`)
+  with floor area (Nutzfläche) and unit count (Nutzeinheiten).
+- **Übercluster** — aggregate of Clusters matching a Bebauungsplan land-use
+  category: `Gewerbe`, `Wohnen`, `Medien`, `Forschung`, `Hochschule`.
+- **Bebauungsplan** — zoning plan; gives available (`verfügbar`) and already
+  built (`gebaut`) floor area per Übercluster. Their ratio minus one is the
+  remaining growth potential.
+- **Ausschöpfungsgrad** — share of the Bebauungsplan's remaining growth
+  potential realised by a Year (e.g. 0.25 by 2035).

@@ -11,6 +11,7 @@ Projects usable floor area and usage units per building cluster onto the plannin
 | `datasets/areas/total_area_and_units_central.csv` | Merged areas (central, status quo) |
 | `datasets/areas/total_area_and_units_low_temp_central.csv` | Merged areas (low temperature, status quo) |
 | `datasets/areas/total_area_and_units_decentral.csv` | Merged areas (decentral, status quo) |
+| `raw/cluster/area_projection.json` | Cluster→super-cluster mapping, zoning plan data and Ausschöpfungsgrad per year |
 
 ## Outputs
 
@@ -34,29 +35,20 @@ Each output file contains additional columns compared to the inputs:
 
 ## Parameters
 
-The growth parameters are hardcoded directly in the script:
+All parameters live in `raw/cluster/area_projection.json`:
 
-| Parameter | Value | Meaning |
-|-----------|------|-----------|
-| Growth share 2035 | 25 % of total growth | `Nutzfläche_statusquo * (1 + 0.25 * wachstum_rel)` |
-| Growth share 2050 | 60 % of total growth | `Nutzfläche_statusquo * (1 + 0.60 * wachstum_rel)` |
+- `cluster_to_uebercluster` — maps each cluster to a super-cluster (Übercluster). A missing cluster aborts the script.
+- `bebauungsplan` — available (`verfügbar`) and built (`gebaut`) area per super-cluster in m², from the zoning plan (Bebauungsplan). A missing super-cluster aborts the script.
+- `ausschoepfungsgrad` — Ausschöpfungsgrad (realisation share): share of the growth potential realised per year. Each year produces its own output columns; 2050 is required (reallocation).
 
-Base zoning plan data (hardcoded):
-
-| Super-cluster | Available area \[m²\] | Built area \[m²\] |
-|-------------|------------------------|----------------------|
-| Commercial | 5,122,822 | 1,314,408 |
-| Residential | 282,444 | 280,418 |
-| Media | 177,007 | 135,080 |
-| Research | 288,891 | 139,109 |
-| University | 138,247 | 91,198 |
+The values used are also recorded in `datasets/areas_forecast/metadata.json`.
 
 ## Algorithm
 
-1. Loads the three area CSVs from `datasets/areas/`.
-2. Computes the relative growth factor per super-cluster: `available / built - 1`.
-3. Assigns each cluster to a super-cluster via the `cluster_to_super` mapping.
-4. Computes the projected areas for 2035 (25 % of growth potential) and 2050 (60 % of growth potential).
+1. Loads the three area CSVs from `datasets/areas/` and the parameters from `raw/cluster/area_projection.json`.
+2. Computes the growth potential per super-cluster: `verfügbar / gebaut - 1`.
+3. Assigns each cluster to a super-cluster via `cluster_to_uebercluster`.
+4. Computes the projected areas per year in `ausschoepfungsgrad`: `Nutzfläche_statusquo * (1 + Ausschöpfungsgrad * growth potential)`.
 5. Performs a reallocation for 2050: the area and units of single-family houses in the 1995–2001 construction age class are added to the "2002 and later" class, since these buildings will have been modernized or replaced by 2050. The values of the old class are set to 0.
 6. Saves the three projected DataFrames as CSV in `datasets/areas_forecast/`.
 

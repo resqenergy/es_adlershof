@@ -16,7 +16,9 @@ Dateien:
 - `residents_area_and_units_per_cluster_decentral.csv`
 - `residents_area_and_units_per_cluster_low_temp_central.csv`
 
-Diese Dateien sind die primäre Datengrundlage für `get_total_area_and_units.py` und damit der Ausgangspunkt der gesamten Bedarfsberechnung.
+Zusätzlich `area_projection.json`: Cluster→Übercluster-Zuordnung, Bebauungsplan-Daten und Ausschöpfungsgrade für `get_area_per_type_of_use_projection.py`.
+
+Die CSV-Dateien sind die primäre Datengrundlage für `get_total_area_and_units.py` und damit der Ausgangspunkt der gesamten Bedarfsberechnung.
 
 ### raw/weather/
 

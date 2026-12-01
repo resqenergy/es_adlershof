@@ -16,7 +16,9 @@ Files:
 - `residents_area_and_units_per_cluster_decentral.csv`
 - `residents_area_and_units_per_cluster_low_temp_central.csv`
 
-These files are the primary data basis for `get_total_area_and_units.py` and thus the starting point of the entire demand calculation.
+Additionally `area_projection.json`: cluster→super-cluster mapping, zoning plan data and Ausschöpfungsgrad per year for `get_area_per_type_of_use_projection.py`.
+
+The CSV files are the primary data basis for `get_total_area_and_units.py` and thus the starting point of the entire demand calculation.
 
 ### raw/weather/
 

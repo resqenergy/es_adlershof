@@ -4,6 +4,11 @@ Diese Seite gibt einen kurzen Überblick über alle Verarbeitungsskripte der Dat
 
 ## Energiebedarfe
 
+Das Vorgehen für die Ermittlung der Energiebedarfe ist wie folgt:
+1. In den Rohdaten stehen die aktuellen Nutzungsflächen nach Gebäudenutzung (`raw/cluster`)
+2. Diese werden zunächst nach Versorgungstopologie zusammengeführt
+3. Anschließend werden Prognosen für die Jahre 2035 und 2050 mit festen Prozentsätzen berechnet
+
 | Name | Skriptname (.py) | Beschreibung |
 |------|-------------------|--------------|
 | [Gebäudeflächen zusammenführen](get_total_area_and_units.md) | `get_total_area_and_units.py` | Führt Cluster-Daten zu Firmen und Bewohnern zusammen und berechnet Nutzfläche sowie Nutzeinheiten je Gebäude-Cluster und Versorgungstopologie. |
