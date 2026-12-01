@@ -77,7 +77,8 @@ def get_npro_buildings(
                 "floorArea": current_area,
                 "numApart": current_units,
                 "calculate_cooling_demand": True,
-                "shOption": "heatLoad",  # Needed so that space heating depends on weather
+                "calculate_heating_demand": True,
+                "shOption": "both",  # Needed so that space heating depends on weather
                 "peakDemHeatOption": "total",  # Needed for shOption
             }
         else:
@@ -92,7 +93,8 @@ def get_npro_buildings(
                 "numApart": existing_units,
                 "buildingSubtype": "existing",
                 "calculate_cooling_demand": True,
-                "shOption": "heatLoad",  # Needed so that space heating depends on weather
+                "calculate_heating_demand": True,
+                "shOption": "both",  # Needed so that space heating depends on weather
                 "peakDemHeatOption": "total",  # Needed for shOption
             }
             if new_units == 0:
@@ -103,7 +105,8 @@ def get_npro_buildings(
                 "numApart": new_units,
                 "buildingSubtype": "newBuild",
                 "calculate_cooling_demand": True,
-                "shOption": "heatLoad",  # Needed so that space heating depends on weather
+                "calculate_heating_demand": True,
+                "shOption": "both",  # Needed so that space heating depends on weather
                 "peakDemHeatOption": "total",  # Needed for shOption
             }
 
@@ -117,6 +120,9 @@ def create_npro_scenario(
     buildings = get_npro_buildings(building_distribution_name, year, topology)
     scenario_data = {"weather": weather, "buildings": buildings}
     filepath = SCENARIOS_DIR / f"{name}.yaml"
+    if filepath.exists():
+        logger.info(f"Skipping {filepath.name}.")
+        return
     with filepath.open("w") as yaml_file:
         yaml.dump(
             scenario_data,
