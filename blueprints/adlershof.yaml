@@ -19,10 +19,6 @@ elements:
         from_bus: electricity
         to_bus: heat_central
         expandable: True
-      - name: heatpump_air
-        from_bus: electricity
-        to_bus: heat_decentral
-        expandable: True
     sequences:
       - efficiency
 
@@ -50,6 +46,16 @@ elements:
         expandable: False
     sequences:
       - capacity_potential
+
+  air_heatpump:
+    component: conversion
+    instances:
+      - name: heatpump_air
+        from_bus: electricity
+        to_bus: heat_decentral
+        expandable: True
+    sequences:
+      - efficiency
 
   volatile:
     component: volatile

@@ -45,7 +45,7 @@ sequences:
   - path: datasets/wasteheat_profiles/2050_mean_rcp85.csv
     sequence_name: heatpumps_profile
   - path: datasets/heatpump_air_cop/cop_2050_mean_rcp85.csv
-    sequence_name: heatpumps_profile
+    sequence_name: air_heatpump_profile
   - path: datasets/demand_profiles/2050_mean_rcp85.csv
     sequence_name: demands_profile
   - path: datasets/heat_exchanger_max_profiles/max_2050_mean_rcp85.csv
