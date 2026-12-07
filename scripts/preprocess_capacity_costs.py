@@ -44,10 +44,6 @@ def calculate_annual_cost(
         if lifetime is None:
             continue
 
-        result = {
-            scenario_key: scenario,
-            "name": name,
-        }
         for suffix in ("", "storage_"):
             if f"{suffix}capacity_cost_overnight" not in var_values:
                 continue
@@ -66,10 +62,16 @@ def calculate_annual_cost(
                 continue
             fixom = float(val)
 
-            total_annualized_cost = ann_capex + fixom
-            result[f"{suffix}capacity_cost"] = total_annualized_cost
-
-        capacity_costs.append(result)
+            # Long format: only computed values are written, as empty cells
+            # would overwrite values from datasets applied earlier
+            capacity_costs.append(
+                {
+                    scenario_key: scenario,
+                    "name": name,
+                    "var_name": f"{suffix}capacity_cost",
+                    "var_value": ann_capex + fixom,
+                }
+            )
 
     # Convert to DataFrame and save
     res_df = pd.DataFrame(capacity_costs)
