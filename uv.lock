@@ -844,7 +844,7 @@ requires-dist = [
     { name = "frictionless", extras = ["aws"], specifier = ">=5.19.0" },
     { name = "loguru", specifier = ">=0.7.3" },
     { name = "minio", specifier = ">=7.2.20" },
-    { name = "npro", git = "https://github.com/resqenergy/npro" },
+    { name = "npro", git = "https://github.com/rl-institut/npro" },
     { name = "oemof-pipe", git = "https://github.com/rl-institut/oemof_pipe" },
     { name = "oemof-tabular", specifier = ">=0.0.2" },
     { name = "openpyxl", specifier = ">=3.1.5" },
@@ -1879,7 +1879,7 @@ wheels = [
 [[package]]
 name = "npro"
 version = "0.3.0"
-source = { git = "https://github.com/resqenergy/npro#16cedcffee11b96de7a590bb254b310eae0f71b8" }
+source = { git = "https://github.com/rl-institut/npro#16cedcffee11b96de7a590bb254b310eae0f71b8" }
 dependencies = [
     { name = "dotenv" },
     { name = "loguru" },

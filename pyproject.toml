@@ -24,7 +24,7 @@ dependencies = [
 
 [tool.uv.sources]
 oemof-pipe = { git = "https://github.com/rl-institut/oemof_pipe" }
-npro = { git = "https://github.com/resqenergy/npro" }
+npro = { git = "https://github.com/rl-institut/npro" }
 
 [dependency-groups]
 dev = [

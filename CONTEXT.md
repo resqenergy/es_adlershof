@@ -33,6 +33,10 @@ Domain glossary for the es_adlershof data pipeline.
   capacity (€/kWth), listed separately in the Technikkatalog.
 - **Cluster** — building type of use (e.g. `Büro`, `Mehrfamilienhaus (ab 2002)`)
   with floor area (Nutzfläche) and unit count (Nutzeinheiten).
+- **NPRO attribute** — building parameter of NPRO, named as in NPRO (e.g.
+  `annDemSpecHeat`: specific annual space heating demand, kWh/m²·a). Set per
+  Cluster to replace NPRO's default for all its subtypes; climate-dependent
+  demands are then scaled by degree days like the default would be.
 - **Übercluster** — aggregate of Clusters matching a Bebauungsplan land-use
   category: `Gewerbe`, `Wohnen`, `Medien`, `Forschung`, `Hochschule`.
 - **Bebauungsplan** — zoning plan; gives available (`verfügbar`) and already
