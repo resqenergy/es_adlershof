@@ -1878,8 +1878,8 @@ wheels = [
 
 [[package]]
 name = "npro"
-version = "0.3.0"
-source = { git = "https://github.com/rl-institut/npro#16cedcffee11b96de7a590bb254b310eae0f71b8" }
+version = "0.3.1"
+source = { git = "https://github.com/rl-institut/npro#dc10713158feba00cf109436e18208a76c21d518" }
 dependencies = [
     { name = "dotenv" },
     { name = "loguru" },
