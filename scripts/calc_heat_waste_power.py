@@ -51,35 +51,20 @@ def get_power(technology: str) -> float:
 def calculate_thermal_power(
     energy_series: pd.Series, cop: pd.Series, percentil: float
 ) -> float:
+    """Return the percentile of the heat limit in MW from ambient heat in MWh per hour."""
     if len(cop) != len(energy_series):
-        print(
-            f"Warning: File lengths differ! COP: {len(cop)}, Energy: {len(energy_series)}"
+        raise ValueError(
+            f"COP and energy series differ in length: {len(cop)} != {len(energy_series)}"
         )
 
-    # Energy
-    energy_total = energy_series.sum() / 1000
+    # Heat limit: ambient heat (MWh per hour) plus the electricity needed to lift it
+    heat_limit = energy_series * cop / (cop - 1)
+    power_thermal = heat_limit.quantile(percentil / 100)
 
-    # Power = Energy / COP
-    power = energy_series / cop
-
-    # Max peak power
-    max_power = power.max() / 1000
-
-    # get max peak power and calc percentile
-    power_percentil = power.quantile(percentil / 100) / 1000
-
-    # Full load hours
-    energy_max = (power_percentil * cop).sum()
-
-    # Thermal power
-    power_thermal = power_percentil * cop.mean()
-
-    print(f"Total Energy: {energy_total:.0f} MWh")
-    print(f"Max Peak Power: {max_power:.2f} MW")
-    print(f"{percentil}th Percentile: {power_percentil:.2f} MW")
-    print(f"Energy max: {energy_max:.0f} MWh")
-    print(f"Power thermal: {power_thermal:.2f} MW")
-    print(f"Full load hours: {energy_total / power_thermal:.0f} h")
+    print(f"Total ambient heat: {energy_series.sum():.0f} MWh")
+    print(f"Max heat limit: {heat_limit.max():.2f} MW")
+    print(f"{percentil}th percentile heat limit: {power_thermal:.2f} MW")
+    print(f"Full load hours: {heat_limit.sum() / power_thermal:.0f} h")
     print("------------")
 
     return power_thermal

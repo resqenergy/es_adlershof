@@ -238,7 +238,7 @@ def create_wasteheat_profiles(scenario_name: str, year: int):
     office_profile = central_cool * office_energy
 
     def log_profile_sum(name, profile):
-        print(f"{name}: {profile.sum() / 1000:.2f} MWh")
+        print(f"{name}: {profile.sum():.2f} MWh")
 
     log_profile_sum("HT", ht_profile)
     log_profile_sum("MT", mt_profile)

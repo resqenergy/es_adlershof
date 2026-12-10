@@ -19,10 +19,10 @@ Disaggregates annual waste-heat potentials into hourly profiles per temperature 
 | Column | Description |
 |--------|-------------|
 | `timeindex` | Hourly timestamp |
-| `heatpump_ht-low_temperature_potential` | High-temperature waste heat (≥90 °C) \[kWh/h\] |
-| `heatpump_mt-low_temperature_potential` | Medium-temperature waste heat (60–90 °C) \[kWh/h\] |
-| `heatpump_nt-low_temperature_potential` | Low-temperature waste heat (<60 °C) \[kWh/h\] |
-| `heatpump_office-low_temperature_potential` | Laundry/office/lab waste heat \[kWh/h\] |
+| `heatpump_ht-low_temperature_potential` | High-temperature waste heat (≥90 °C) \[MWh/h\] |
+| `heatpump_mt-low_temperature_potential` | Medium-temperature waste heat (60–90 °C) \[MWh/h\] |
+| `heatpump_nt-low_temperature_potential` | Low-temperature waste heat (<60 °C) \[MWh/h\] |
+| `heatpump_office-low_temperature_potential` | Laundry/office/lab waste heat \[MWh/h\] |
 
 ## Parameters
 
