@@ -48,10 +48,15 @@ def apply_growth(df, config):
             (df["Nutzeinheiten_statusquo"] * factor).round().astype(int)
         )
 
-    # Umschichtung: buildings (1995–2001) are replaced by (ab 2002)
-    old_mask = df["Cluster"].str.contains(r"\(1995–2001\)", regex=True, na=False)
-    new_mask = df["Cluster"].str.contains(r"\(ab 2002\)", regex=True, na=False)
-    if old_mask.any() and new_mask.any():
+    # Umschichtung: buildings (1995–2001) are replaced by (ab 2002) of same type
+    for old_cluster in df.loc[
+        df["Cluster"].str.contains("(1995–2001)", regex=False), "Cluster"
+    ].unique():
+        new_cluster = old_cluster.replace("(1995–2001)", "(ab 2002)")
+        old_mask = df["Cluster"] == old_cluster
+        new_mask = df["Cluster"] == new_cluster
+        if not new_mask.any():
+            continue
         for column in (
             f"Nutzfläche_m2_{UMSCHICHTUNG_YEAR}",
             f"Nutzeinheiten_{UMSCHICHTUNG_YEAR}",
