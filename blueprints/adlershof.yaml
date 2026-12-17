@@ -200,13 +200,13 @@ elements:
     instances:
       - name: electricity-import
         bus: electricity
-        capacity: 1000000000
+        expandable: True
       - name: gas-import
         bus: gas
-        capacity: 1000000000
+        expandable: False
       - name: heat_central-import
         bus: heat_central
-        capacity: 1000000000
+        expandable: False
 
   exports:
     component: excess
