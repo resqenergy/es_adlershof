@@ -32,8 +32,18 @@ def calculate_annual_cost(
     grouped = calc_df.groupby([scenario_key, "name"])
 
     for (scenario, name), group in grouped:
-        # Get values
-        var_values = group.set_index("var_name")["var_value"]
+        # Get values: ignore empty entries first, so that a duplicate row
+        # without a value does not shadow a filled one
+        filled = group[group["var_value"].notna() & (group["var_value"] != "")]
+        duplicated = filled[filled.duplicated("var_name", keep=False)]
+        if not duplicated.empty:
+            logger.warning(
+                f"Duplicate entries for {scenario}/{name}: "
+                f"{sorted(duplicated['var_name'].unique())}. Using the first one."
+            )
+        var_values = filled.drop_duplicates("var_name").set_index("var_name")[
+            "var_value"
+        ]
 
         # Lifetime: lifetime
         lifetime = None
