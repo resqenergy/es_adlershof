@@ -8,7 +8,7 @@ import math
 from typing import Any
 
 from npro.settings import SCENARIOS_DIR, WEATHER_DIR
-from settings import DATASETS_DIR, CONFIG_DIR, logger
+from settings import DATASETS_DIR, CONFIG_DIR, RAW_DIR, logger
 from utils.metadata import write_metadata
 from utils.scenario import parse_weather_filename
 
@@ -17,6 +17,7 @@ SCENARIOS_DIR.mkdir(exist_ok=True, parents=True)
 AREAS_FORECAST_DIR = DATASETS_DIR / "areas_forecast"
 
 BUILDING_SHARES_PATH = CONFIG_DIR / "building_shares.yaml"
+NPRO_ATTRIBUTES_PATH = RAW_DIR / "cluster" / "npro_attributes.yaml"
 
 YEAR_ORDER = ("statusquo", "2035", "2050")
 
@@ -54,11 +55,15 @@ def get_npro_buildings(
         AREAS_FORECAST_DIR / f"{distribution_name}.csv", encoding="utf-8"
     )
     shares = get_building_shares()
+    with NPRO_ATTRIBUTES_PATH.open("r") as f:
+        npro_attributes = yaml.safe_load(f) or {}
 
     buildings = {}
     for _, row in total_area_and_units.iterrows():
         building_name = row["Cluster"]
         based_on = f"{building_name} | {topology}"
+        # NPRO attributes per Cluster override generated values for all its subtypes
+        cluster_attributes = npro_attributes.get(building_name, {})
 
         # Get previous units to calc difference
         if previous_year is None:
@@ -80,6 +85,7 @@ def get_npro_buildings(
                 "calculate_heating_demand": True,
                 "shOption": "both",  # Needed so that space heating depends on weather
                 "peakDemHeatOption": "total",  # Needed for shOption
+                **cluster_attributes,
             }
         else:
             # Non-residential buildings must be separated into existing and new units
@@ -96,6 +102,7 @@ def get_npro_buildings(
                 "calculate_heating_demand": True,
                 "shOption": "both",  # Needed so that space heating depends on weather
                 "peakDemHeatOption": "total",  # Needed for shOption
+                **cluster_attributes,
             }
             if new_units == 0:
                 continue
@@ -108,6 +115,7 @@ def get_npro_buildings(
                 "calculate_heating_demand": True,
                 "shOption": "both",  # Needed so that space heating depends on weather
                 "peakDemHeatOption": "total",  # Needed for shOption
+                **cluster_attributes,
             }
 
     return buildings
@@ -172,6 +180,7 @@ def create_all_resq_scenarios() -> None:
             AREAS_FORECAST_DIR
             / "total_area_and_units_low_temp_central_with_forecast.csv",
             BUILDING_SHARES_PATH,
+            NPRO_ATTRIBUTES_PATH,
         ],
         outputs=output_files,
         params={},
