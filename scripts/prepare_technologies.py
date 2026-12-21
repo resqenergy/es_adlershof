@@ -7,18 +7,18 @@ TECHNOLOGIES_DIR = RAW_DIR / "technology_data"
 OUTPUT_DIR = DATASETS_DIR / "technology_data"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
-YEARS = (2025, 2035, 2050)
+YEARS = ("2025", "2035", "2050")
 
 
 def melt_years_with_sources(parameter_df_raw: pd.DataFrame) -> pd.DataFrame:
     """Melt year value columns together with their matching source columns.
 
     Args:
-        parameter_df_raw: Raw dataframe with one column per year (e.g. 2025)
+        parameter_df_raw: Raw dataframe with one column per year (e.g. "2025")
             and one matching source column per year (e.g. source_2025).
 
     Returns:
-        Long dataframe with year values gathered into "value" and their
+        Long dataframe with year values gathered into "var_value" and their
         matching source columns gathered into "source". All other columns
         are kept as-is.
     """
@@ -38,9 +38,12 @@ def melt_years_with_sources(parameter_df_raw: pd.DataFrame) -> pd.DataFrame:
 
 def transform_technologies() -> None:
     """Transform raw technology data into long format (unpacking scenario years)."""
+    files = sorted(TECHNOLOGIES_DIR.glob("*.csv"))
+    if not files:
+        raise FileNotFoundError(f"No technology CSV files in {TECHNOLOGIES_DIR}")
     inputs, outputs = [], []
-    for file in TECHNOLOGIES_DIR.glob("*.xlsx"):
-        parameter_df_raw = pd.read_excel(file)
+    for file in files:
+        parameter_df_raw = pd.read_csv(file, sep=";")
         parameter_df = melt_years_with_sources(parameter_df_raw)
 
         output_filename = OUTPUT_DIR / f"{file.stem}.csv"
