@@ -38,7 +38,7 @@ attributes:
   low_temperature_potential:
     type: float
     unit: MWh
-    description: Limit output flow by low temperature potential per hour
+    description: Maximum ambient heat available per hour
   capacity:
     type: float
     unit: MW

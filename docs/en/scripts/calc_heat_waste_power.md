@@ -20,7 +20,7 @@ Derives thermal capacity potentials for all waste-heat heat pump components. A d
 |--------|-------------|
 | `scenario` | Scenario name (e.g. `2035_mean_rcp85`) |
 | `name` | Component designation (e.g. `heatpump_ht`) |
-| `capacity_potential` | Thermal capacity \[kW\] |
+| `capacity_potential` | Thermal capacity \[MW\] |
 | `full_load_time_max` | Full load hours (static sources only) \[h\] |
 
 **Component mapping:**
@@ -39,7 +39,7 @@ Derives thermal capacity potentials for all waste-heat heat pump components. A d
 
 | Parameter | Value | Description |
 |-----------|------|-------------|
-| `PERCENTILE` | 95 | Percentile used to determine capacity from the power series |
+| `PERCENTILE` | 95 | Percentile used to determine capacity from the heat limit |
 | `YEAR_INDEX_LOOKUP` | `{2025: 0, 2035: 1, 2050: 2}` | Column index in the Excel sheet |
 | `POWER_LOOKUP` | 7 | Row index of rated power in the Excel sheet |
 | Scenario | `2035_mean_rcp85` (hardcoded) | Scenario to process |
@@ -49,10 +49,9 @@ Derives thermal capacity potentials for all waste-heat heat pump components. A d
 
 **Dynamic sources (HT, MT, NT, office):**
 
-1. Load the component's energy profile and COP time series.
-2. Compute hourly electrical power: `P_el = energy / COP`.
-3. Determine the 95th percentile of the power series as design power.
-4. Compute thermal capacity from design power × mean COP.
+1. Load the component's low temperature potential (ambient heat, MWh/h) and COP time series.
+2. Compute the hourly heat limit: `L = ltp · COP / (COP − 1)` (ambient heat plus electricity).
+3. Use the 95th percentile of the heat limit as thermal capacity.
 
 **Static sources (wastewater, canal, geothermal):**
 

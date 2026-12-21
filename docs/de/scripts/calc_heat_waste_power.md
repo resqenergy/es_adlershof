@@ -20,7 +20,7 @@ Leitet thermische Kapazitätspotenziale für alle Abwärme-Wärmepumpen-Komponen
 |--------|-------------|
 | `scenario` | Szenarioname (z.B. `2035_mean_rcp85`) |
 | `name` | Komponenten-Bezeichnung (z.B. `heatpump_ht`) |
-| `capacity_potential` | Thermische Kapazität \[kW\] |
+| `capacity_potential` | Thermische Kapazität \[MW\] |
 | `full_load_time_max` | Volllaststunden (nur statische Quellen) \[h\] |
 
 **Komponenten-Mapping:**
@@ -39,7 +39,7 @@ Leitet thermische Kapazitätspotenziale für alle Abwärme-Wärmepumpen-Komponen
 
 | Parameter | Wert | Beschreibung |
 |-----------|------|-------------|
-| `PERCENTILE` | 95 | Perzentil zur Kapazitätsbestimmung aus Leistungsreihe |
+| `PERCENTILE` | 95 | Perzentil zur Kapazitätsbestimmung aus der Wärmegrenze |
 | `YEAR_INDEX_LOOKUP` | `{2025: 0, 2035: 1, 2050: 2}` | Spaltenindex im Excel |
 | `POWER_LOOKUP` | 7 | Zeilenindex der Nennleistung im Excel |
 | Szenario | `2035_mean_rcp85` (hardcoded) | Zu verarbeitendes Szenario |
@@ -49,10 +49,9 @@ Leitet thermische Kapazitätspotenziale für alle Abwärme-Wärmepumpen-Komponen
 
 **Dynamische Quellen (HT, MT, NT, Büro):**
 
-1. Energieprofil und COP-Zeitreihe der Komponente laden.
-2. Stündliche elektrische Leistung berechnen: `P_el = Energie / COP`.
-3. Das 95. Perzentil der Leistungsreihe als Auslegungsleistung bestimmen.
-4. Thermische Kapazität aus Auslegungsleistung × mittlerem COP berechnen.
+1. Low temperature potential (Umweltwärme, MWh/h) und COP-Zeitreihe der Komponente laden.
+2. Stündliche Wärmegrenze berechnen: `L = ltp · COP / (COP − 1)` (Umweltwärme plus Strom).
+3. Das 95. Perzentil der Wärmegrenze als thermische Kapazität verwenden.
 
 **Statische Quellen (Abwasser, Kanal, Geothermie):**
 

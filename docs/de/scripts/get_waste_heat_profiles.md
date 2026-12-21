@@ -19,10 +19,10 @@ Disaggregiert jährliche Abwärmepotenziale in stündliche Profile je Temperatur
 | Spalte | Beschreibung |
 |--------|-------------|
 | `timeindex` | Stündlicher Zeitstempel |
-| `heatpump_ht-low_temperature_potential` | Abwärme Hochtemperatur (≥90 °C) \[kWh/h\] |
-| `heatpump_mt-low_temperature_potential` | Abwärme Mitteltemperatur (60–90 °C) \[kWh/h\] |
-| `heatpump_nt-low_temperature_potential` | Abwärme Niedertemperatur (<60 °C) \[kWh/h\] |
-| `heatpump_office-low_temperature_potential` | Abwärme Wäscherei/Büro/Labor \[kWh/h\] |
+| `heatpump_ht-low_temperature_potential` | Abwärme Hochtemperatur (≥90 °C) \[MWh/h\] |
+| `heatpump_mt-low_temperature_potential` | Abwärme Mitteltemperatur (60–90 °C) \[MWh/h\] |
+| `heatpump_nt-low_temperature_potential` | Abwärme Niedertemperatur (<60 °C) \[MWh/h\] |
+| `heatpump_office-low_temperature_potential` | Abwärme Wäscherei/Büro/Labor \[MWh/h\] |
 
 ## Parameter
 

@@ -37,6 +37,10 @@ Domain glossary for the es_adlershof data pipeline.
   `annDemSpecHeat`: specific annual space heating demand, kWh/m²·a). Set per
   Cluster to replace NPRO's default for all its subtypes; climate-dependent
   demands are then scaled by degree days like the default would be.
+- **Low temperature potential (LTP)** — maximum ambient heat (Umweltwärme)
+  available to a heat pump per hour (MWh in hour t), from a waste-heat
+  profile. Source side: delivered heat is LTP plus the electricity used, so at
+  most LTP·COP/(COP−1).
 - **Übercluster** — aggregate of Clusters matching a Bebauungsplan land-use
   category: `Gewerbe`, `Wohnen`, `Medien`, `Forschung`, `Hochschule`.
 - **Bebauungsplan** — zoning plan; gives available (`verfügbar`) and already
