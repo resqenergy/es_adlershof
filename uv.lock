@@ -1995,8 +1995,8 @@ wheels = [
 
 [[package]]
 name = "oemof-pipe"
-version = "0.5.2"
-source = { git = "https://github.com/rl-institut/oemof_pipe#fc34e1cf4fbcf06f4637f357642d3888c295e609" }
+version = "0.5.3"
+source = { git = "https://github.com/rl-institut/oemof_pipe#caa3d0d2680462b076644357e3640df71b1f1b89" }
 dependencies = [
     { name = "duckdb" },
     { name = "frictionless" },
